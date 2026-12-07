@@ -1,4 +1,4 @@
-FROM node:24-alpine AS base
+FROM node:25-alpine AS base
 RUN corepack enable
 
 FROM base AS deps
@@ -13,7 +13,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN pnpm run build
 
-FROM node:24-alpine AS runner
+FROM node:25-alpine AS runner
 ARG BUILD_VERSION=dev
 ARG BUILD_ARCH=amd64
 
